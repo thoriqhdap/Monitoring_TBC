@@ -48,6 +48,15 @@
                   <span>Dashboard</span>
                 </button>
               </li>
+              <li>
+                <button type="button" class="nav-btn" data-view="monitoring">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18" />
+                    <path d="m19 9-5 5-4-4-3 3" />
+                  </svg>
+                  <span>Monitoring</span>
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -322,6 +331,63 @@
                 </button>
               </div>
               <div class="table-wrap" id="dashboardRecentTable"></div>
+            </div>
+          </section>
+
+          <!-- VIEW: MONITORING -->
+          <section class="view" id="view-monitoring" aria-label="Monitoring Laporan TBC">
+            <div class="section-header">
+              <div>
+                <h2>Monitoring</h2>
+                <p>Laporan pemantauan data TBC melalui Google Data Studio / Looker Studio</p>
+              </div>
+              <a
+                href="https://datastudio.google.com/reporting/f25a0617-4b58-40b5-9ef0-c913f0b57ecd"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm no-print"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+                <span>Buka di Tab Baru</span>
+              </a>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Laporan Monitoring TBC</h3>
+                  <p class="card-subtitle">
+                    Sumber:
+                    <a
+                      href="https://datastudio.google.com/reporting/f25a0617-4b58-40b5-9ef0-c913f0b57ecd"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="monitoring-link"
+                    >
+                      datastudio.google.com/reporting/f25a0617-4b58-40b5-9ef0-c913f0b57ecd
+                    </a>
+                  </p>
+                </div>
+                <span class="badge teal">Laporan Langsung</span>
+              </div>
+              <div class="monitoring-embed-wrap">
+                <iframe
+                  class="monitoring-iframe"
+                  src="https://lookerstudio.google.com/embed/reporting/f25a0617-4b58-40b5-9ef0-c913f0b57ecd"
+                  title="Laporan Monitoring TBC"
+                  loading="lazy"
+                  allowfullscreen
+                  sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                ></iframe>
+              </div>
+              <div class="monitoring-note no-print">
+                Jika laporan tidak tampil di kotak atas (misalnya memerlukan izin masuk akun Google), silakan klik tombol
+                <strong>Buka di Tab Baru</strong> di kanan atas untuk membukanya langsung.
+              </div>
             </div>
           </section>
 

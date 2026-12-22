@@ -15,6 +15,7 @@
 
   const VIEW_META = {
     dashboard: { crumb: "Dashboard Utama", title: "Tracing ACF TBC" },
+    monitoring: { crumb: "Utama", title: "Monitoring" },
     pengertian: { crumb: "Menu SOP", title: "Pengertian & Tujuan" },
     kebijakan: { crumb: "Menu SOP", title: "Kebijakan & Dasar Hukum" },
     prosedur: { crumb: "Menu SOP", title: "Prosedur Pengiriman (18 Langkah)" },
