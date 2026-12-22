@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tracing ACF TBC — SOP Pengiriman Sampel Fasyankes Non TCM</title>
+    <meta
+      name="description"
+      content="Dashboard Tracing ACF TBC dan Portal SOP Pengiriman Sampel oleh Fasyankes Non TCM — Dinas Kesehatan Kota Semarang."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Loncat ke konten utama</a>
+
+    <div class="app-shell">
+      <!-- Backdrop for mobile drawer -->
+      <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+        <div class="sidebar-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M2 12h20" opacity="0.25" />
+              <path d="M9 3h6v4l3.5 9A3.5 3.5 0 0 1 15.2 21H8.8a3.5 3.5 0 0 1-3.3-5L9 7V3z" />
+              <path d="M8.5 14.5h7" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Tracing ACF TBC</div>
+            <div class="brand-subtitle">Dinkes Kota Semarang</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div>
+            <div class="nav-group-label">Utama</div>
+            <ul class="nav-list">
+              <li>
+                <button type="button" class="nav-btn" data-view="dashboard" aria-current="page">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  </svg>
+                  <span>Dashboard</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="nav-group-label">Pilihan Menu SOP</div>
+            <ul class="nav-list">
+              <li>
+                <button type="button" class="nav-btn" data-view="pengertian">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6M8 13h8M8 17h5" />
+                  </svg>
+                  <span>Pengertian &amp; Tujuan</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-btn" data-view="kebijakan">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span>Kebijakan &amp; Hukum</span>
+                  <span class="nav-pill">9</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-btn" data-view="prosedur">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="6" x2="21" y2="6" />
+                    <line x1="8" y1="12" x2="21" y2="12" />
+                    <line x1="8" y1="18" x2="21" y2="18" />
+                    <circle cx="4" cy="6" r="1" fill="currentColor" />
+                    <circle cx="4" cy="12" r="1" fill="currentColor" />
+                    <circle cx="4" cy="18" r="1" fill="currentColor" />
+                  </svg>
+                  <span>Prosedur SOP</span>
+                  <span class="nav-pill">18</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-btn" data-view="checklist">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="m8 12 2.5 2.5L16 9" />
+                  </svg>
+                  <span>Checklist Kepatuhan</span>
+                  <span class="nav-pill" id="sidebarChecklistPill">0%</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-btn" data-view="packaging">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                    <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+                  </svg>
+                  <span>Triple Packaging</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-btn" data-view="tindaklanjut">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v4l2.5 2.5" />
+                  </svg>
+                  <span>Tindak Lanjut TCM</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-btn" data-view="unit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                  <span>Unit Terkait</span>
+                  <span class="nav-pill">6</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="nav-group-label">Operasional &amp; Serah Terima</div>
+            <ul class="nav-list">
+              <li>
+                <button type="button" class="nav-btn" data-view="ekspedisi">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                    <rect x="9" y="3" width="6" height="4" rx="1" />
+                    <path d="M9 12h6M9 16h4" />
+                  </svg>
+                  <span>Serah Terima Sampel</span>
+                  <span class="nav-pill" id="sidebarAlertPill">0</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <strong>Sumber Resmi Dokumen</strong>
+          SOP Pengiriman Sampel oleh Fasyankes Non TCM — Dinas Kesehatan Kota Semarang (3 Halaman).
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="main-area">
+        <header class="topbar">
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <div class="topbar-title-wrap">
+            <div class="topbar-crumb" id="topbarCrumb">Dashboard Utama</div>
+            <div class="topbar-title" id="topbarTitle">Tracing ACF TBC</div>
+          </div>
+
+          <div class="topbar-actions no-print">
+            <label class="search-box" aria-label="Cari cepat prosedur SOP">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="globalSearch"
+                placeholder="Cari langkah SOP..."
+                autocomplete="off"
+              />
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" id="printBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9V2h12v7" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              <span>Cetak</span>
+            </button>
+          </div>
+        </header>
+
+        <main id="main-content" class="content" tabindex="-1">
+          <!-- VIEW: DASHBOARD -->
+          <section class="view active" id="view-dashboard" aria-label="Dashboard Tracing ACF TBC">
+            <div class="hero-banner">
+              <div class="hero-content">
+                <div class="hero-badge">
+                  <span>●</span> Dinas Kesehatan Kota Semarang
+                </div>
+                <h1 class="hero-title">Tracing ACF TBC</h1>
+                <p class="hero-desc">
+                  Dashboard pemantauan pengiriman sampel dahak terduga TBC dan panduan interaktif
+                  <strong>SOP Pengiriman Sampel oleh Fasyankes Non TCM</strong> ke Fasyankes
+                  rujukan Tes Cepat Molekuler (TCM) sesuai jejaring resmi.
+                </p>
+                <div class="hero-actions no-print">
+                  <button type="button" class="btn btn-white" data-goto="prosedur">
+                    Buka Prosedur SOP (18 Langkah)
+                  </button>
+                  <button type="button" class="btn btn-translucent" data-goto="ekspedisi">
+                    Catat Serah Terima Sampel
+                  </button>
+                </div>
+                <div class="hero-chips" aria-label="Ringkasan parameter utama SOP">
+                  <span class="hero-chip"><strong>UN3373</strong> 3 Lapis</span>
+                  <span class="hero-chip"><strong>2–8 °C</strong> Suhu Simpan</span>
+                  <span class="hero-chip"><strong>≤ 2 Hari</strong> Batas Kirim</span>
+                  <span class="hero-chip"><strong>≤ 1 × 24 Jam</strong> Konfirmasi</span>
+                  <span class="hero-chip"><strong>3–5 mL</strong> Dahak (S / P)</span>
+                </div>
+              </div>
+              <figure class="hero-media">
+                <img
+                  src="penyebab-tbc-yang-perlu-anda-ketahui1.jpg"
+                  alt="Ilustrasi pria mengenakan masker dan batuk sebagai gambaran gejala terduga TBC"
+                  width="300"
+                  height="200"
+                  decoding="async"
+                />
+                <figcaption>Skrining dini gejala batuk terduga TBC (ACF)</figcaption>
+              </figure>
+            </div>
+
+            <div class="notice warning no-print" id="demoNotice">
+              <div>
+                <strong>Catatan Data:</strong> Angka awal pada Dashboard &amp; Serah Terima memuat
+                <strong>data contoh</strong> untuk simulasi. Anda dapat menambah data asli atau menghapus data contoh.
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="clearDemoBtn">
+                Hapus Data Contoh
+              </button>
+            </div>
+
+            <div class="kpi-grid" id="dashboardKpis"></div>
+
+            <div class="split-grid">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Status Pengiriman &amp; Tracing Sampel</h2>
+                    <p class="card-subtitle">Rekapitulasi langsung dari buku ekspedisi / serah terima</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm no-print" data-goto="ekspedisi">
+                    Lihat Semua →
+                  </button>
+                </div>
+                <div class="card-body">
+                  <div class="bar-list" id="dashboardBars"></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Kesiapan Kepatuhan SOP</h2>
+                    <p class="card-subtitle">Progres checklist 18 langkah terakhir</p>
+                  </div>
+                  <span class="badge teal" id="dashCheckBadge">0 / 18</span>
+                </div>
+                <div class="card-body" style="display: flex; flex-direction: column; gap: 14px;">
+                  <div>
+                    <div class="bar-item-head">
+                      <span>Langkah Selesai Diverifikasi</span>
+                      <strong id="dashCheckPct">0%</strong>
+                    </div>
+                    <div class="checklist-progress-bar">
+                      <div class="checklist-progress-fill" id="dashCheckBar" style="width: 0%;"></div>
+                    </div>
+                  </div>
+                  <p style="font-size: 13px; color: var(--text-secondary);">
+                    Gunakan <strong>Checklist Kepatuhan</strong> sebelum penyerahan kotak spesimen ke kurir untuk memastikan seluruh tahap dari persiapan hingga pelaporan SITB terpenuhi.
+                  </p>
+                  <div class="no-print">
+                    <button type="button" class="btn btn-primary btn-sm" data-goto="checklist">
+                      Lanjutkan Checklist SOP
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="section-header" style="margin-bottom: 12px;">
+                <div>
+                  <h2 style="font-size: 18px;">Pilihan Menu SOP</h2>
+                  <p>Akses cepat seluruh bagian Standar Operasional Prosedur Pengiriman Sampel</p>
+                </div>
+              </div>
+              <div class="quick-grid" id="dashboardQuickMenu"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Serah Terima / Pengiriman Terbaru</h2>
+                  <p class="card-subtitle">Pantau sampel yang memerlukan konfirmasi penerimaan ≤ 1 × 24 jam</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm no-print" id="dashAddShipmentBtn">
+                  + Tambah Pengiriman
+                </button>
+              </div>
+              <div class="table-wrap" id="dashboardRecentTable"></div>
+            </div>
+          </section>
+
+          <!-- VIEW: PENGERTIAN & TUJUAN -->
+          <section class="view" id="view-pengertian" aria-label="Pengertian dan Tujuan SOP">
+            <div class="section-header">
+              <div>
+                <h2>Identitas, Pengertian &amp; Tujuan SOP</h2>
+                <p>Ringkasan resmi halaman 1 dari 3 dokumen SOP Dinas Kesehatan Kota Semarang</p>
+              </div>
+              <span class="badge teal">Halaman 1 dari 3</span>
+            </div>
+            <div id="pengertianContainer"></div>
+          </section>
+
+          <!-- VIEW: KEBIJAKAN -->
+          <section class="view" id="view-kebijakan" aria-label="Kebijakan dan Dasar Hukum">
+            <div class="section-header">
+              <div>
+                <h2>Kebijakan &amp; Dasar Hukum</h2>
+                <p>9 landasan regulasi resmi yang tercantum dalam SOP Pengiriman Sampel Fasyankes Non TCM</p>
+              </div>
+              <span class="badge info">9 Regulasi</span>
+            </div>
+            <div class="policy-grid" id="kebijakanContainer"></div>
+          </section>
+
+          <!-- VIEW: PROSEDUR 18 LANGKAH -->
+          <section class="view" id="view-prosedur" aria-label="Prosedur Pengiriman Sampel">
+            <div class="section-header">
+              <div>
+                <h2>Prosedur Pengiriman Sampel (18 Langkah)</h2>
+                <p>Tahapan lengkap mulai persiapan alat, pengambilan dahak, UN3373, hingga pelaporan SITB</p>
+              </div>
+              <span class="badge teal" id="prosedurCountBadge">18 Langkah</span>
+            </div>
+
+            <div class="card no-print">
+              <div class="card-body" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+                <div class="chip-row" id="faseChips" role="tablist" aria-label="Filter tahap prosedur"></div>
+                <input
+                  type="search"
+                  id="prosedurSearch"
+                  placeholder="Filter kata kunci (mis. UN3373, klorin, SITB)..."
+                  style="min-width: 250px; flex: 1; max-width: 340px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-subtle); font-size: 13px;"
+                />
+              </div>
+            </div>
+
+            <div class="step-list" id="prosedurContainer"></div>
+          </section>
+
+          <!-- VIEW: CHECKLIST KEPATUHAN -->
+          <section class="view" id="view-checklist" aria-label="Checklist Kepatuhan SOP">
+            <div class="section-header">
+              <div>
+                <h2>Checklist Kepatuhan SOP (18 Langkah)</h2>
+                <p>Tandai setiap langkah yang sudah dilaksanakan. Data tersimpan otomatis di peramban ini.</p>
+              </div>
+              <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="checkAllBtn">Tandai Semua</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="resetCheckBtn">Reset Checklist</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-body">
+                <div class="form-grid" style="margin-bottom: 16px;">
+                  <div class="form-field">
+                    <label for="chkFasyankes">Nama Fasyankes Pengirim</label>
+                    <input type="text" id="chkFasyankes" placeholder="Contoh: Puskesmas ..." />
+                  </div>
+                  <div class="form-field">
+                    <label for="chkPetugas">Nama Petugas Pelaksana</label>
+                    <input type="text" id="chkPetugas" placeholder="Contoh: Ns. / dr. ..." />
+                  </div>
+                  <div class="form-field">
+                    <label for="chkPasien">Nama / ID SITB Terduga TBC (Opsional)</label>
+                    <input type="text" id="chkPasien" placeholder="Contoh: SITB-SMG-..." />
+                  </div>
+                  <div class="form-field">
+                    <label for="chkTanggal">Tanggal Pemeriksaan Checklist</label>
+                    <input type="date" id="chkTanggal" />
+                  </div>
+                </div>
+
+                <div class="bar-item-head">
+                  <span id="checklistSummaryText">0 dari 18 langkah selesai</span>
+                  <strong id="checklistSummaryPct">0%</strong>
+                </div>
+                <div class="checklist-progress-bar">
+                  <div class="checklist-progress-fill" id="checklistSummaryBar" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" id="checklistContainer"></div>
+          </section>
+
+          <!-- VIEW: TRIPLE PACKAGING -->
+          <section class="view" id="view-packaging" aria-label="Panduan Triple Packaging UN3373">
+            <div class="section-header">
+              <div>
+                <h2>Panduan Pengemasan Tiga Lapis (Triple Packaging)</h2>
+                <p>Standar Biological Substance Category B (UN3373) sesuai Langkah 10, 12, dan 13 SOP</p>
+              </div>
+              <span class="badge warning">UN3373 · Category B</span>
+            </div>
+
+            <div class="info-strip">
+              <div class="info-mini">
+                <div class="k">Volume Dahak</div>
+                <div class="v">3–5 mL</div>
+                <div class="d">Mukopurulen kental, bukan air liur (Langkah 3.d)</div>
+              </div>
+              <div class="info-mini">
+                <div class="k">Suhu Penyimpanan</div>
+                <div class="v">2–8 °C</div>
+                <div class="d">Kulkas khusus, bukan freezer (Langkah 10.c &amp; 12.b)</div>
+              </div>
+              <div class="info-mini">
+                <div class="k">Batas Pengiriman</div>
+                <div class="v">≤ 2 Hari</div>
+                <div class="d">Diutamakan hari yang sama (Langkah 12.a)</div>
+              </div>
+              <div class="info-mini">
+                <div class="k">Penanganan Tumpahan</div>
+                <div class="v">Klorin 0,5%</div>
+                <div class="d">APD lengkap &amp; limbah infeksius (Langkah 13)</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Skema Visual Pengemasan Tiga Lapis</h3>
+                  <p class="card-subtitle">Formulir permintaan wajib diletakkan terpisah di luar kemasan sekunder</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="packaging-visual">
+                  <div class="layer-box-3">
+                    <div class="layer-tag amber">
+                      Lapis 3 — Kemasan Tersier (Cool Box / Specimen Carrier)
+                    </div>
+                    <div class="layer-row">
+                      <div class="layer-box-2">
+                        <div class="layer-tag blue">Lapis 2 — Kemasan Sekunder (Zip-Lock Kedap Bocor)</div>
+                        <div class="layer-box-1">
+                          <div class="layer-tag teal" style="margin-bottom: 6px;">Lapis 1 — Primer</div>
+                          <div style="font-size: 13px; font-weight: 700; color: var(--text-primary);">
+                            Pot Dahak Tutup Ulir (S / P)
+                          </div>
+                          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 4px;">
+                            Label pada <strong>badan pot</strong><br />+ bahan penyerap (tisu/kapas)
+                          </div>
+                        </div>
+                        <div style="font-size: 11px; color: #1e40af; font-weight: 600; margin-top: 8px; text-align: center;">
+                          Wadah tertutup rapat &amp; kedap bocor
+                        </div>
+                      </div>
+                      <div class="layer-side-doc">
+                        <strong style="color: #0f172a;">Formulir SITB / TB 05</strong>
+                        <span style="color: #475569;">Dalam plastik terpisah di <strong>luar</strong> kemasan sekunder agar tidak terkontaminasi</span>
+                        <hr style="border: 0; border-top: 1px dashed #cbd5e1; width: 100%; margin: 4px 0;" />
+                        <strong style="color: #0369a1;">Cool Pack (2–8 °C)</strong>
+                        <span style="color: #475569;">Pot diposisikan <strong>tegak</strong></span>
+                      </div>
+                    </div>
+                    <div class="un-badge-box">
+                      <span>◆ UN3373 · Biological Substance Category B</span>
+                      <span>↑↑ Panah Arah Atas &amp; Kontak Pengirim</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="three-col" id="packagingCards"></div>
+          </section>
+
+          <!-- VIEW: TINDAK LANJUT TCM -->
+          <section class="view" id="view-tindaklanjut" aria-label="Tindak Lanjut Hasil TCM">
+            <div class="section-header">
+              <div>
+                <h2>Alur Tindak Lanjut Hasil Pemeriksaan TCM</h2>
+                <p>Panduan keputusan klinis &amp; administratif berdasarkan Langkah 15 (a–d) SOP</p>
+              </div>
+              <span class="badge teal">Langkah 15</span>
+            </div>
+            <div class="tcm-grid" id="tcmContainer"></div>
+            <div class="notice">
+              <div>
+                <strong>Pengingat Dokumentasi (Langkah 16 &amp; 18):</strong> Seluruh data pengiriman dan hasil pemeriksaan wajib dicatat pada <strong>rekam medis</strong>, <strong>register terduga TBC (form TB 06)</strong>, dan <strong>SITB</strong>, lalu direkap setiap bulan ke Dinas Kesehatan Kota Semarang.
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW: UNIT TERKAIT -->
+          <section class="view" id="view-unit" aria-label="Unit Terkait">
+            <div class="section-header">
+              <div>
+                <h2>Unit Terkait dalam Jejaring Pengiriman</h2>
+                <p>6 unit pelaksana, pengawasan PPI, laboratorium rujukan, dan pembina sesuai halaman 3 SOP</p>
+              </div>
+              <span class="badge neutral">6 Unit</span>
+            </div>
+            <div class="three-col" id="unitContainer"></div>
+          </section>
+
+          <!-- VIEW: SERAH TERIMA & EKSPEDISI -->
+          <section class="view" id="view-ekspedisi" aria-label="Buku Ekspedisi dan Serah Terima Sampel">
+            <div class="section-header">
+              <div>
+                <h2>Serah Terima &amp; Buku Ekspedisi Sampel</h2>
+                <p>Pencatatan resmi sesuai Langkah 11, 14, 15, 16, dan 18 SOP (tersimpan di peramban lokal)</p>
+              </div>
+              <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="restoreDemoBtn">Muat Data Contoh</button>
+                <button type="button" class="btn btn-primary btn-sm" id="addShipmentBtn">+ Tambah Serah Terima</button>
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="ekspedisiSummaryKpis"></div>
+
+            <div class="card">
+              <div class="card-header no-print" style="flex-wrap: wrap;">
+                <div class="chip-row" id="statusFilterChips"></div>
+                <input
+                  type="search"
+                  id="ekspedisiSearch"
+                  placeholder="Cari nama pasien, ID SITB, fasyankes..."
+                  style="min-width: 240px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-subtle); font-size: 13px;"
+                />
+              </div>
+              <div class="table-wrap" id="ekspedisiTableContainer"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal Form Add/Edit Shipment -->
+    <dialog class="modal" id="shipmentModal" aria-labelledby="shipmentModalTitle">
+      <form method="dialog" id="shipmentForm">
+        <div class="modal-header">
+          <h3 id="shipmentModalTitle">Tambah Catatan Serah Terima Sampel</h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="closeModalBtn" aria-label="Tutup form">✕</button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="fldId" />
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fldNama">Nama Pasien *</label>
+              <input type="text" id="fldNama" required placeholder="Nama lengkap pasien" />
+            </div>
+            <div class="form-field">
+              <label for="fldSitb">No. Register / ID SITB (TB 06) *</label>
+              <input type="text" id="fldSitb" required placeholder="Contoh: SITB-SMG-2026-0001" />
+            </div>
+            <div class="form-field">
+              <label for="fldKode">Kode Jenis Dahak</label>
+              <select id="fldKode">
+                <option value="S & P">S &amp; P (Sewaktu &amp; Pagi)</option>
+                <option value="S">S (Sewaktu)</option>
+                <option value="P">P (Pagi)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fldJumlah">Jumlah Pot</label>
+              <input type="number" id="fldJumlah" min="1" max="10" value="2" required />
+            </div>
+            <div class="form-field">
+              <label for="fldPengirim">Fasyankes Pengirim (Non TCM) *</label>
+              <input type="text" id="fldPengirim" required placeholder="Contoh: Puskesmas ..." />
+            </div>
+            <div class="form-field">
+              <label for="fldTujuan">Fasyankes Rujukan TCM *</label>
+              <input type="text" id="fldTujuan" required placeholder="Contoh: RSUD / Puskesmas TCM ..." />
+            </div>
+            <div class="form-field">
+              <label for="fldKurir">Nama Pengirim / Kurir *</label>
+              <input type="text" id="fldKurir" required placeholder="Nama petugas/kurir" />
+            </div>
+            <div class="form-field">
+              <label for="fldStatus">Status Pengiriman</label>
+              <select id="fldStatus">
+                <option value="Disiapkan">Disiapkan (Kemasan UN3373)</option>
+                <option value="Dikirim">Dikirim (Menunggu Konfirmasi)</option>
+                <option value="Diterima TCM">Diterima TCM</option>
+                <option value="Hasil Keluar">Hasil Keluar</option>
+                <option value="Ditolak/Ulang">Ditolak / Ambil Ulang</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fldWaktuAmbil">Tanggal &amp; Jam Pengambilan</label>
+              <input type="datetime-local" id="fldWaktuAmbil" />
+            </div>
+            <div class="form-field">
+              <label for="fldWaktuKirim">Tanggal &amp; Jam Pengiriman</label>
+              <input type="datetime-local" id="fldWaktuKirim" />
+            </div>
+            <div class="form-field full">
+              <label for="fldHasil">Hasil Pemeriksaan TCM</label>
+              <select id="fldHasil">
+                <option value="Belum ada">Belum ada hasil</option>
+                <option value="MTB+ SR (TBC SO)">MTB+ SR — TBC Sensitif Obat (TBC SO)</option>
+                <option value="MTB+ RR (TBC RO)">MTB+ RR — TBC Resisten Obat (TBC RO / Rujuk)</option>
+                <option value="MTB- (Negatif)">MTB− — Negatif (Foto Toraks / Evaluasi)</option>
+                <option value="Invalid/Error">Tidak Valid / Error / Sampel Ditolak</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="fldCatatan">Catatan / Konfirmasi Terima / Suhu Cool Box</label>
+              <textarea id="fldCatatan" rows="3" placeholder="Contoh: Suhu 4°C saat diterima, sudah dikonfirmasi oleh lab TCM..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelModalBtn">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Data</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="sop-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
